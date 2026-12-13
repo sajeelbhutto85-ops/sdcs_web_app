@@ -1,5 +1,5 @@
 // Demo-only: a key placed in browser JavaScript is visible to every visitor.
-const GEMINI_API_KEY = "AQ.Ab8RN6KcCF_MkPTthtFJ-Ng1WIFaTcymeRpl5Tbec_IvkCmN_Q";
+const GEMINI_API_KEY = "AQ.Ab8RN6K-lKKgeWzZqmi6d4-YBHfmU3ibfCzgIaAgnPHZZblUWA";
 const GEMINI_API_URL =
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
 
