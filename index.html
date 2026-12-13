@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>SDSC | Symptom Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <nav
+      class="navbar navbar-expand-lg site-nav sticky-top"
+      aria-label="Main navigation"
+    >
+      <div class="container">
+        <a
+          class="navbar-brand brand-mark"
+          href="#home"
+          title="Smart Disease Symptoms Checker home"
+        >
+          <span class="brand-symbol" aria-hidden="true">+</span> SDSC
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavigation"
+          aria-controls="mainNavigation"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavigation">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="#checker">Symptom checker</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#saved-slips"
+                >Saved slips <span class="nav-count" id="slip-count">0</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <button
+                class="btn theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-pressed="false"
+              >
+                <span id="theme-icon" aria-hidden="true">◐</span
+                ><span class="theme-label">Dark mode</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero-band" id="home">
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot"></span> YOUR HEALTH, IN FOCUS
+          </p>
+          <h1>A clearer first step<br />toward feeling better.</h1>
+          <p class="hero-intro">
+            Describe what you’re experiencing. Get a simple educational
+            assessment and practical next steps.
+          </p>
+          <a class="btn btn-hero" href="#checker"
+            >Start a check <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div class="hero-aside" aria-label="Important health notice">
+          <span class="aside-mark" aria-hidden="true">i</span>
+          <p>
+            <strong>A helpful guide, not a diagnosis.</strong><br />This tool is
+            for learning only. Seek a qualified clinician for medical advice.
+          </p>
+        </div>
+        <div class="hero-index" aria-hidden="true">01 <span>/</span> 03</div>
+      </div>
+    </header>
+
+    <main class="container page-content" id="checker">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PERSONAL HEALTH CHECK</p>
+          <h2>Tell us how you feel</h2>
+        </div>
+        <p class="section-note">
+          Your details stay in this browser session.<br />No account or server
+          is involved.
+        </p>
+      </div>
+
+      <div
+        class="alert alert-danger validation-alert"
+        id="validation-alert"
+        role="alert"
+        aria-live="assertive"
+        style="display: none"
+      ></div>
+
+      <div class="row g-4 align-items-start">
+        <section class="col-lg-7" aria-labelledby="patient-heading">
+          <div class="card content-panel patient-panel">
+            <div class="panel-title-row">
+              <span class="step-number">01</span>
+              <div>
+                <h3 id="patient-heading">Patient details</h3>
+                <p>
+                  Fields marked <span class="required-mark">*</span> are
+                  required.
+                </p>
+              </div>
+            </div>
+            <form id="diagnosis-form" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="patient-name"
+                    >Full name <span class="required-mark">*</span></label
+                  >
+                  <input
+                    class="form-control"
+                    id="patient-name"
+                    name="patientName"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="e.g. Alex Morgan"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="patient-email"
+                    >Email address <span class="required-mark">*</span></label
+                  >
+                  <input
+                    class="form-control"
+                    id="patient-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="alex@example.com"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="patient-pin"
+                    >Password / PIN <span class="required-mark">*</span></label
+                  >
+                  <input
+                    class="form-control"
+                    id="patient-pin"
+                    name="pin"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    placeholder="At least 6 characters"
+                  />
+                  <div class="form-text">
+                    Demo field only. This value is not stored or sent.
+                  </div>
+                </div>
+              </div>
+
+              <div class="symptom-section">
+                <div class="panel-title-row symptom-title-row">
+                  <span class="step-number">02</span>
+                  <div>
+                    <h3>Choose your symptoms</h3>
+                    <p>Select everything that applies.</p>
+                  </div>
+                </div>
+                <label class="visually-hidden" for="symptom-search"
+                  >Search symptoms</label
+                >
+                <div class="search-wrap">
+                  <span aria-hidden="true">⌕</span
+                  ><input
+                    id="symptom-search"
+                    class="form-control"
+                    type="search"
+                    placeholder="Search symptoms..."
+                    autocomplete="off"
+                  />
+                </div>
+                <div
+                  class="symptom-grid"
+                  id="symptom-grid"
+                  aria-live="polite"
+                ></div>
+                <p class="empty-search" id="empty-search" hidden>
+                  No symptoms match that search.
+                </p>
+              </div>
+
+              <div class="selected-tray">
+                <button
+                  class="tray-toggle"
+                  id="tray-toggle"
+                  type="button"
+                  aria-expanded="true"
+                  aria-controls="selected-tray-content"
+                >
+                  <span
+                    >Selected symptoms
+                    <span class="selection-count" id="selection-count"
+                      >0</span
+                    ></span
+                  >
+                  <span class="tray-chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div id="selected-tray-content" class="tray-content">
+                  <ul id="selected-symptoms-list" class="selected-list">
+                    <li class="empty-selection">
+                      Your selected symptoms will appear here.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <button class="btn btn-submit" type="submit">
+                Generate assessment <span aria-hidden="true">→</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <aside class="col-lg-5" aria-label="Assessment information">
+          <div class="side-stack">
+            <section class="card content-panel how-panel">
+              <p class="eyebrow">HOW IT WORKS</p>
+              <h3>A considered starting point.</h3>
+              <div class="how-step">
+                <span>1</span>
+                <p>
+                  <strong>Choose symptoms</strong><br />Pick the signs you’ve
+                  noticed.
+                </p>
+              </div>
+              <div class="how-step">
+                <span>2</span>
+                <p>
+                  <strong>Review your assessment</strong><br />See a possible
+                  match and care tips.
+                </p>
+              </div>
+              <div class="how-step">
+                <span>3</span>
+                <p>
+                  <strong>Take it to a professional</strong><br />Save a slip to
+                  discuss with a clinician.
+                </p>
+              </div>
+              <div class="safety-note">
+                <span aria-hidden="true">!</span>
+                <p>
+                  For severe, sudden, or worsening symptoms, contact emergency
+                  services or a healthcare professional.
+                </p>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </div>
+      <section
+        class="card content-panel saved-panel saved-panel-wide"
+        id="saved-slips"
+      >
+        <div class="saved-heading">
+          <div>
+            <p class="eyebrow">THIS SESSION</p>
+            <h3>Saved assessment slips</h3>
+          </div>
+          <span class="saved-counter" id="saved-counter">0</span>
+        </div>
+        <div id="slips-container" class="saved-slips-list">
+          <p class="no-slips" id="no-slips">No saved slips yet.</p>
+        </div>
+      </section>
+      <p class="disclaimer-line">
+        SDSC is an educational project and does not provide medical diagnosis,
+        treatment, or emergency services.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="footer-brand" href="#home"
+          >SDSC <span>Smart Disease Symptoms Checker</span></a
+        >
+        <p>Web Engineering Open-Ended Lab · Educational use only</p>
+        <a class="back-top" href="#home" aria-label="Back to top">↑</a>
+      </div>
+    </footer>
+
+    <div
+      class="modal fade"
+      id="slipModal"
+      tabindex="-1"
+      aria-labelledby="assessment-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content assessment-modal">
+          <div class="modal-header">
+            <div>
+              <p class="eyebrow">SDSC · PERSONAL COPY</p>
+              <button
+                type="button"
+                class="btn btn-outline-success print-slip-button"
+                onclick="window.print()"
+              >
+                Print / Save Slip
+              </button>
+              <h2 class="modal-title" id="assessment-modal-title">
+                Medical assessment slip
+              </h2>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body" id="assessment-slip-content"></div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close</button
+            ><button
+              type="button"
+              class="btn btn-submit modal-save"
+              id="save-slip-button"
+            >
+              Save this slip
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
